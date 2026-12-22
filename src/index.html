@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minimal, offline-capable Debate Timer for students, coaches, and adjudicators.">
+  <!-- Theme new visitors see: system, light, dark or dialogic-kid -->
+  <meta name="debate-timer-theme" content="system">
+  <title>Debate Timer</title>
+  <script id="baked-config" type="application/json">{}</script>
+  <!-- BUILD:CSS -->
+  <link rel="stylesheet" href="./styles.css">
+  <!-- /BUILD:CSS -->
+</head>
+<body data-theme="system" data-alert="normal" data-color-style="wash" data-mode="speech">
+  <div class="poi-flash-overlay" id="poiFlashOverlay" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <!-- Format Preset Dropdown -->
+      <div class="dropdown-anchor" id="presetMenuAnchor">
+        <button
+          type="button"
+          class="selector-pill"
+          id="presetMenuBtn"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="presetMenu"
+        >
+          <span class="selector-label" id="activePresetLabel">SSSDC Div 1/2</span>
+          <svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="popover-menu" id="presetMenu" role="menu" aria-hidden="true">
+          <div class="popover-list" id="presetMenuList"></div>
+          <div class="popover-divider"></div>
+          <button type="button" class="popover-item action-item" id="menuEditPresetBtn" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg>
+            <span>Edit Current Format</span>
+          </button>
+          <button type="button" class="popover-item action-item" id="menuNewPresetBtn" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>New Custom Format</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiet Top-Right Icon Actions -->
+      <div class="top-actions">
+        <button type="button" class="circle-icon-btn sm" id="muteToggleBtn" title="Mute / Unmute (M)" aria-label="Toggle sound">
+          <span id="muteIcon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          </span>
+        </button>
+
+        <button type="button" class="circle-icon-btn sm" id="fullscreenBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="circle-icon-btn sm" id="settingsBtn" title="Settings" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <!-- Overflow Menu -->
+        <div class="dropdown-anchor" id="moreMenuAnchor">
+          <button
+            type="button"
+            class="circle-icon-btn sm"
+            id="moreMenuBtn"
+            title="More options"
+            aria-label="More options"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="moreMenu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.8"></circle>
+              <circle cx="12" cy="12" r="1.8"></circle>
+              <circle cx="19" cy="12" r="1.8"></circle>
+            </svg>
+          </button>
+          <div class="popover-menu align-right" id="moreMenu" role="menu" aria-hidden="true">
+            <button type="button" class="popover-item" id="menuDirectionBtn" role="menuitem">
+              <span id="menuDirectionLabel">Switch to Count Down</span>
+            </button>
+            <button type="button" class="popover-item" id="menuExportBtn" role="menuitem">
+              <span>Export / Offline HTML</span>
+            </button>
+            <div class="popover-divider"></div>
+            <div class="popover-nudge-row" aria-label="Adjust time">
+              <span class="popover-mini-label">Adjust</span>
+              <button type="button" class="mini-chip" data-nudge="-15">-15s</button>
+              <button type="button" class="mini-chip" data-nudge="+15">+15s</button>
+            </div>
+            <div class="popover-divider"></div>
+            <div class="popover-shortcuts">
+              <div class="popover-mini-label">Shortcuts</div>
+              <div class="shortcut-grid">
+                <span><kbd>Space</kbd> Play</span>
+                <span><kbd>R</kbd> Reset</span>
+                <span><kbd>B</kbd> Bell</span>
+                <span><kbd>[</kbd><kbd>]</kbd> Speaker</span>
+                <span><kbd>Shift</kbd><kbd>]</kbd> Skip</span>
+                <span><kbd>F</kbd> Full</span>
+                <span><kbd>H</kbd> Toggle HUD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fullscreen-only corner controls (top-right) -->
+    <div class="fs-corner-controls" aria-label="Fullscreen controls">
+      <button type="button" class="circle-icon-btn sm" id="fsHudToggleBtn" title="Show / hide speaker bar (H)" aria-label="Toggle speaker bar in fullscreen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <button type="button" class="circle-icon-btn sm" id="exitFullscreenBtn" title="Exit fullscreen (F)" aria-label="Exit fullscreen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+
+    <main class="stage">
+      <!-- Compact Round / Speaker Stepper (Speech Mode Only) -->
+      <div class="round-stepper-row" id="roundStepperRow" aria-label="Speaker sequence">
+        <button type="button" class="circle-icon-btn xs" id="prevSpeakerBtn" title="Previous speaker ([)" aria-label="Previous speaker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="dropdown-anchor" id="roundMenuAnchor">
+          <button
+            type="button"
+            class="round-pill"
+            id="roundMenuBtn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="roundMenu"
+          >
+            <span class="round-step-name" id="currentStepLabel">1st Prop</span>
+            <span class="round-step-dur" id="currentStepDur">6:00</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="popover-menu align-center round-popover" id="roundMenu" role="menu" aria-hidden="true">
+            <div class="popover-section-label">Round Sequence</div>
+            <div class="popover-list" id="roundSequenceList"></div>
+            <div class="popover-divider" id="speechQuickDivider"></div>
+            <div class="popover-section-label" id="speechQuickHeading">Speech Types</div>
+            <div class="popover-list" id="speechTypeMenuList"></div>
+          </div>
+        </div>
+
+        <button type="button" class="circle-icon-btn xs" id="nextSpeakerBtn" title="Next speaker (])" aria-label="Next speaker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <button type="button" class="circle-icon-btn xs" id="skipSpeakerBtn" title="Skip speaker (Shift+])" aria-label="Skip speaker">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+      </div>
+
+      <!-- Standard Speech Timer Stage -->
+      <section class="timer-stage" id="speechTimerCard" aria-live="off">
+        <div class="clock-readout" id="clockReadout" role="timer" aria-label="Speech timer">0:00</div>
+
+        <div class="sub-readout" id="subReadout">6:00 remaining</div>
+
+        <div class="timeline-wrap" id="timelineWrap">
+          <div class="timeline-track" id="timelineTrack">
+            <div class="timeline-protected-start" id="timelineProtectedStart"></div>
+            <div class="timeline-protected-end" id="timelineProtectedEnd"></div>
+            <div class="timeline-fill" id="timelineFill"></div>
+            <div class="timeline-markers" id="timelineMarkers"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crossfire Alternating Dual-Clock Stage -->
+      <section class="crossfire-stage" id="crossfireStage" hidden aria-label="Crossfire dual team timer">
+        <div class="crossfire-grid">
+          <button type="button" class="crossfire-card" id="crossfireCardA" data-side="A" data-alert="normal">
+            <div class="crossfire-card-head">
+              <span class="crossfire-side-name" id="crossfireLabelA">Proposition</span>
+              <span class="crossfire-state-pill" id="crossfireStateA">Active</span>
+            </div>
+            <div class="crossfire-clock" id="crossfireClockA">3:00</div>
+            <div class="crossfire-sub" id="crossfireSubA">Elapsed 0:00</div>
+            <div class="crossfire-bar"><div class="crossfire-bar-fill" id="crossfireFillA"></div></div>
+          </button>
+
+          <button type="button" class="crossfire-card" id="crossfireCardB" data-side="B" data-alert="normal">
+            <div class="crossfire-card-head">
+              <span class="crossfire-side-name" id="crossfireLabelB">Opposition</span>
+              <span class="crossfire-state-pill" id="crossfireStateB">Standby</span>
+            </div>
+            <div class="crossfire-clock" id="crossfireClockB">3:00</div>
+            <div class="crossfire-sub" id="crossfireSubB">Elapsed 0:00</div>
+            <div class="crossfire-bar"><div class="crossfire-bar-fill" id="crossfireFillB"></div></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Clean Icon-Only Control Dock -->
+      <section class="control-dock" aria-label="Timer controls">
+        <button type="button" class="circle-icon-btn lg secondary" id="resetBtn" title="Reset (R)" aria-label="Reset timer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="circle-icon-btn hero primary" id="startPauseBtn" title="Start / Pause (Space)" aria-label="Start timer">
+          <span class="start-icon" id="startPauseIcon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
+          </span>
+        </button>
+
+        <button type="button" class="circle-icon-btn lg accent-alt" id="switchTeamBtn" hidden title="Switch team (Tab / S)" aria-label="Switch active team">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="circle-icon-btn lg secondary" id="manualBellBtn" title="Manual bell (B)" aria-label="Ring manual bell">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Settings Modal (Concise labels + Info icon popovers) -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button type="button" class="close-btn" data-close-modal="settingsModal" aria-label="Close settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3>Timer</h3>
+          <div class="setting-row">
+            <div class="label-with-info">
+              <span class="setting-label">Direction</span>
+              <button type="button" class="info-btn" data-info="Count up from 0:00 (timekeeper view) or count down to 0:00." aria-label="About direction">i</button>
+            </div>
+            <div class="segmented-mini" id="settingDirectionGroup">
+              <button type="button" data-direction="up">Count Up</button>
+              <button type="button" data-direction="down">Count Down</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="label-with-info">
+              <span class="setting-label">At Time's Up</span>
+              <button type="button" class="info-btn" data-info="Continue counting through grace and overtime, or stop and show custom text." aria-label="About time's up behavior">i</button>
+            </div>
+            <div class="segmented-mini" id="settingTimeUpModeGroup">
+              <button type="button" data-timeup-mode="overtime">Overtime</button>
+              <button type="button" data-timeup-mode="text">Custom Text</button>
+            </div>
+          </div>
+
+          <label class="field" id="settingTimeUpTextWrap">
+            <span>Custom Text</span>
+            <input type="text" id="settingTimeUpText" maxlength="40" placeholder="TIME'S UP">
+          </label>
+
+          <label class="setting-row toggle-row">
+            <div class="label-with-info">
+              <span class="setting-label">Keep Screen Awake</span>
+              <button type="button" class="info-btn" data-info="Uses Screen Wake Lock while running so devices do not sleep mid-speech." aria-label="About wake lock">i</button>
+            </div>
+            <input type="checkbox" class="switch" id="settingWakeLock">
+          </label>
+
+          <div class="settings-subcard" aria-labelledby="displaySubcardHeading">
+            <div class="settings-subcard-head">
+              <h4 class="settings-subcard-title" id="displaySubcardHeading">On-Screen Display</h4>
+              <button type="button" class="info-btn" data-info="Choose whether each timer element shows Always, only outside fullscreen (Windowed), or stays Off." aria-label="About on-screen display">i</button>
+            </div>
+
+            <div class="setting-row">
+              <div class="label-with-info">
+                <span class="setting-label">Speaker Bar</span>
+                <button type="button" class="info-btn" data-info="Prev, Next, Skip, and round sequence menu. Press H in fullscreen to toggle." aria-label="About speaker bar">i</button>
+              </div>
+              <div class="segmented-mini" id="settingSpeakerBarGroup">
+                <button type="button" data-vis="always">Always</button>
+                <button type="button" data-vis="windowed">Windowed</button>
+                <button type="button" data-vis="off">Off</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="label-with-info">
+                <span class="setting-label">Sub-Readout</span>
+                <button type="button" class="info-btn" data-info="Secondary remaining or elapsed time line below the main clock." aria-label="About sub-readout">i</button>
+              </div>
+              <div class="segmented-mini" id="settingSubReadoutGroup">
+                <button type="button" data-vis="always">Always</button>
+                <button type="button" data-vis="windowed">Windowed</button>
+                <button type="button" data-vis="off">Off</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="label-with-info">
+                <span class="setting-label">Progress Bar</span>
+                <button type="button" class="info-btn" data-info="Speech progress bar and protected-time bell markers below the clock." aria-label="About progress bar">i</button>
+              </div>
+              <div class="segmented-mini" id="settingTimelineGroup">
+                <button type="button" data-vis="always">Always</button>
+                <button type="button" data-vis="windowed">Windowed</button>
+                <button type="button" data-vis="off">Off</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Visual Signals</h3>
+          <label class="setting-row toggle-row">
+            <div class="label-with-info">
+              <span class="setting-label">Color Alerts</span>
+              <button type="button" class="info-btn" data-info="Shifts display color at warning, critical, and time's up thresholds." aria-label="About color alerts">i</button>
+            </div>
+            <input type="checkbox" class="switch" id="settingColorAlerts">
+          </label>
+
+          <div class="setting-row">
+            <span class="setting-label">Alert Style</span>
+            <div class="segmented-mini" id="settingColorStyleGroup">
+              <button type="button" data-color-style="wash">Screen Wash</button>
+              <button type="button" data-color-style="accent">Accent</button>
+            </div>
+          </div>
+
+          <div class="threshold-grid">
+            <label class="field">
+              <span>Warning (sec left)</span>
+              <input type="number" id="settingWarningSec" min="0" max="300" step="1">
+            </label>
+            <label class="field">
+              <span>Critical (sec left)</span>
+              <input type="number" id="settingCriticalSec" min="0" max="300" step="1">
+            </label>
+          </div>
+
+          <label class="setting-row toggle-row">
+            <div class="label-with-info">
+              <span class="setting-label">POI Color Flashes</span>
+              <button type="button" class="info-btn" data-info="Brief emerald flash when POIs open; indigo flash when POIs close." aria-label="About POI flashes">i</button>
+            </div>
+            <input type="checkbox" class="switch" id="settingPoiFlash">
+          </label>
+
+          <div class="test-sound-row">
+            <button type="button" class="pill-btn" id="testPoiStartFlashBtn">Preview Open</button>
+            <button type="button" class="pill-btn" id="testPoiEndFlashBtn">Preview Closed</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Audio</h3>
+          <label class="setting-row toggle-row">
+            <div class="label-with-info">
+              <span class="setting-label">Auto Bells</span>
+              <button type="button" class="info-btn" data-info="1x protected time, 2x time's up, 3x grace ended. Synthesized offline." aria-label="About auto bells">i</button>
+            </div>
+            <input type="checkbox" class="switch" id="settingSoundEnabled">
+          </label>
+
+          <div class="setting-row">
+            <span class="setting-label">Sound</span>
+            <div class="segmented-mini" id="settingSoundProfileGroup">
+              <button type="button" data-profile="bell">Bell</button>
+              <button type="button" data-profile="knock">Knock</button>
+              <button type="button" data-profile="chime">Chime</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">Volume <span class="muted-val" id="volumeValueLabel">85%</span></span>
+            <input type="range" id="settingVolume" min="0" max="100" step="5" class="range-input" aria-label="Bell volume">
+          </div>
+
+          <div class="test-sound-row">
+            <button type="button" class="pill-btn" data-test-strikes="1">Test 1x</button>
+            <button type="button" class="pill-btn" data-test-strikes="2">Test 2x</button>
+            <button type="button" class="pill-btn" data-test-strikes="3">Test 3x</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Appearance &amp; Data</h3>
+          <div class="setting-row">
+            <span class="setting-label">Theme</span>
+            <div class="segmented-mini" id="settingThemeGroup">
+              <button type="button" data-theme-choice="system">System</button>
+              <button type="button" data-theme-choice="light">Light</button>
+              <button type="button" data-theme-choice="dark">Dark</button>
+              <button type="button" data-theme-choice="dialogic-kid" title="Dialogic Kid Mode">Kid Mode</button>
+            </div>
+          </div>
+
+          <div class="utility-btn-row">
+            <button type="button" class="pill-btn" id="openExportFromSettingsBtn">Export / Offline HTML</button>
+            <button type="button" class="pill-btn danger" id="resetAllBtn">Reset Defaults</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Popover (shared floating tooltip for Settings i-icons) -->
+  <div class="info-popover" id="infoPopover" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Flexible Export / Import & Baked Offline HTML Modal -->
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal-sheet modal-wide" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+      <div class="modal-header">
+        <h2 id="exportModalTitle">Export, Import &amp; Offline HTML</h2>
+        <button type="button" class="close-btn" data-close-modal="exportModal" aria-label="Close export modal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3>Selection</h3>
+          <div class="segmented-mini scope-group" id="exportScopeGroup">
+            <button type="button" data-export-scope="all" class="active">All Settings + Timers</button>
+            <button type="button" data-export-scope="timers">Timers Only</button>
+            <button type="button" data-export-scope="selected">Selected Timers</button>
+          </div>
+
+          <div class="export-checklist-wrap" id="exportChecklistWrap" hidden>
+            <div class="checklist-actions">
+              <button type="button" class="mini-chip" id="selectAllExportBtn">Select All</button>
+              <button type="button" class="mini-chip" id="selectNoneExportBtn">Clear</button>
+              <label class="inline-check">
+                <input type="checkbox" id="includeSettingsSelectedCheck">
+                <span>Include Settings</span>
+              </label>
+            </div>
+            <div class="export-preset-checklist" id="exportPresetChecklist"></div>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Export</h3>
+          <div class="utility-btn-row">
+            <button type="button" class="pill-btn primary" id="downloadBakedHtmlBtn">Download Offline HTML (Baked)</button>
+            <button type="button" class="pill-btn" id="downloadCleanHtmlBtn">Download Clean HTML</button>
+            <button type="button" class="pill-btn" id="exportSelectedJsonBtn">Export JSON</button>
+            <button type="button" class="pill-btn" id="copySelectedShareLinkBtn">Copy Share Link</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Import JSON</h3>
+          <div class="utility-btn-row">
+            <label class="inline-check">
+              <input type="checkbox" id="importReplaceModeCheck">
+              <span>Replace existing timers</span>
+            </label>
+            <button type="button" class="pill-btn" id="importJsonBtn">Choose JSON File</button>
+            <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preset Editor Modal -->
+  <div class="modal-backdrop" id="presetModal" hidden>
+    <div class="modal-sheet modal-wide" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle">
+      <div class="modal-header">
+        <h2 id="presetModalTitle">Edit Format</h2>
+        <button type="button" class="close-btn" data-close-modal="presetModal" aria-label="Close preset editor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <form class="modal-body" id="presetEditorForm">
+        <div class="editor-grid">
+          <label class="field">
+            <span>Format Name</span>
+            <input type="text" id="editorName" maxlength="48" required placeholder="e.g. Tournament Finals">
+          </label>
+          <label class="field">
+            <span>Short Label</span>
+            <input type="text" id="editorShortName" maxlength="20" placeholder="e.g. Finals">
+          </label>
+        </div>
+
+        <div class="editor-grid">
+          <label class="field">
+            <span>Mode</span>
+            <select id="editorMode">
+              <option value="speech">Standard Speech (Bells &amp; POIs)</option>
+              <option value="crossfire">Crossfire Dual-Clock</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Notes</span>
+            <input type="text" id="editorDescription" maxlength="240" placeholder="Optional notes">
+          </label>
+        </div>
+
+        <!-- Standard Speech Mode Fields -->
+        <div id="speechModeEditorSection">
+          <div class="editor-section-head">
+            <h3>Speech &amp; Prep Timers</h3>
+            <div class="editor-head-actions">
+              <button type="button" class="pill-btn" id="addPrepBtn">+ Prep Timer</button>
+              <button type="button" class="pill-btn" id="addSpeechBtn">+ Speech Type</button>
+            </div>
+          </div>
+          <div class="speech-editor-list" id="speechEditorList"></div>
+
+          <div class="editor-section-head" style="margin-top:16px">
+            <h3>Round Sequence</h3>
+            <div class="seq-template-bar" id="seqTemplateBar" aria-label="Quick sequence templates">
+              <button type="button" class="mini-chip" data-seq-tpl="1v1">1v1</button>
+              <button type="button" class="mini-chip" data-seq-tpl="2v2">2v2</button>
+              <button type="button" class="mini-chip" data-seq-tpl="3v3">3v3</button>
+              <button type="button" class="mini-chip" data-seq-tpl="3v3-replies">3v3 + Replies</button>
+              <button type="button" class="mini-chip" data-seq-tpl="bp">BP (8)</button>
+              <button type="button" class="pill-btn" id="addSpeakerStepBtn">+ Step</button>
+            </div>
+          </div>
+          <div class="speaker-editor-list" id="speakerEditorList"></div>
+        </div>
+
+        <!-- Crossfire Mode Fields -->
+        <div id="crossfireModeEditorSection" class="speech-editor-card" hidden>
+          <div class="editor-section-head">
+            <h3>Crossfire Team Clocks</h3>
+          </div>
+          <div class="editor-grid">
+            <label class="field">
+              <span>Side A Label</span>
+              <input type="text" id="editorCrossfireSideA" maxlength="32" placeholder="Proposition">
+            </label>
+            <label class="field">
+              <span>Side A Time (M:SS)</span>
+              <input type="text" id="editorCrossfireTimeA" placeholder="3:00">
+            </label>
+            <label class="field">
+              <span>Side B Label</span>
+              <input type="text" id="editorCrossfireSideB" maxlength="32" placeholder="Opposition">
+            </label>
+            <label class="field">
+              <span>Side B Time (M:SS)</span>
+              <input type="text" id="editorCrossfireTimeB" placeholder="3:00">
+            </label>
+          </div>
+          <label class="setting-row toggle-row">
+            <div class="label-with-info">
+              <span class="setting-label">Auto-switch when one side finishes</span>
+              <button type="button" class="info-btn" data-info="Off: pauses with focus on the remaining team so you press Play manually." aria-label="About auto-switch">i</button>
+            </div>
+            <input type="checkbox" class="switch" id="editorCrossfireAutoSwitch">
+          </label>
+        </div>
+
+        <div class="editor-footer">
+          <div class="editor-footer-left">
+            <button type="button" class="pill-btn" id="copyShareLinkBtn">Share Link</button>
+            <button type="button" class="pill-btn" id="duplicatePresetBtn">Duplicate</button>
+            <button type="button" class="pill-btn danger" id="deleteOrResetPresetBtn">Delete</button>
+          </div>
+          <div class="editor-footer-right">
+            <button type="button" class="pill-btn" data-close-modal="presetModal">Cancel</button>
+            <button type="submit" class="pill-btn primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BUILD:JS -->
+  <script type="module" src="./app.js"></script>
+  <!-- /BUILD:JS -->
+</body>
+</html>

@@ -1,0 +1,22 @@
+name = "debate-timer"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist/public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/", "/index.html", "/download", "/download/"]
+
+# Reference copy with Dialogic Kid Mode as the default theme: npx wrangler deploy --env dialogic
+[env.dialogic]
+name = "debate-timer-dialogic"
+
+[env.dialogic.assets]
+directory = "./dist/dialogic"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/", "/index.html", "/download", "/download/"]
+
+[env.dialogic.vars]
+FRAME_ANCESTORS = "https://dialogic.academy https://www.dialogic.academy"
