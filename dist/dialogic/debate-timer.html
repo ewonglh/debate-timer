@@ -239,6 +239,11 @@ body[data-theme="dialogic-kid"] .circle-icon-btn.primary.is-running {
   box-sizing: border-box;
 }
 
+/* Remove the browser's square tap flash on phones. Controls have their own press styles. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 html,
 body {
   margin: 0;
